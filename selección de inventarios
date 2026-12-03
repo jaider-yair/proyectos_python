@@ -1,0 +1,37 @@
+inventario = [
+	["A001", "Arroz", 8, 10],
+	["A002", "Aceite", 15, 10],
+	["A003", "Azúcar", 5, 12],
+	["A004", "Leche", 20, 10],
+	["A005", "Café", 4, 8]
+]
+
+
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+	"""Calcula las unidades necesarias para alcanzar el stock mínimo."""
+	if stock_actual < stock_minimo:
+		return stock_minimo - stock_actual
+	return 0
+
+
+def mostrar_reabastecimiento(matriz):
+	"""Recorre el inventario y muestra las cantidades que deben solicitarse."""
+	print("\n" + "=" * 72)
+	print("              INFORME DE REABASTECIMIENTO DE INVENTARIO")
+	print("=" * 72)
+	print(f"{'Código':<10}{'Artículo':<18}{'Stock actual':>15}"
+		  f"{'Stock mínimo':>15}{'Cantidad a pedir':>17}")
+	print("-" * 72)
+
+	for articulo in matriz:
+		codigo, nombre, stock_actual, stock_minimo = articulo
+		cantidad = calcular_cantidad_pedir(stock_actual, stock_minimo)
+		print(f"{codigo:<10}{nombre:<18}{stock_actual:>15}"
+			  f"{stock_minimo:>15}{cantidad:>17}")
+
+	print("-" * 72)
+	print("Proceso finalizado.")
+
+
+if __name__ == "__main__":
+	mostrar_reabastecimiento(inventario)
